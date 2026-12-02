@@ -3,10 +3,27 @@ vim.pack.add({
 	{src = "https://github.com/nvim-telescope/telescope.nvim", version = "master"},
 })
 
+local builtin = require("telescope.builtin")
+local actions = require("telescope.actions")
+
 vim.keymap.set('n', "<leader><leader>", function () vim.schedule(function() vim.cmd("Telescope find_files") end) end, {desc = "find files dir"})
 vim.keymap.set('n', "<leader>fo", function () require("telescope.builtin").oldfiles({ sorting_strategy = "ascending" }) end, {desc = "open old files"})
 vim.keymap.set('n', "<leader>fh", function () vim.schedule(function() vim.cmd("Telescope help_tags") end) end, {desc = "find help"})
 vim.keymap.set('n', "<leader>ff", function () vim.schedule(function() vim.cmd("Telescope buffers") end) end, {desc = "open current buffers"})
 vim.keymap.set('n', "<leader>fg", function () vim.schedule(function() vim.cmd("Telescope live_grep") end) end, {desc = "search for word"})
 vim.keymap.set('n', "<leader>fc", function() vim.schedule(function() vim.cmd("Telescope find_files cwd=" .. vim.fn.stdpath("config")) end) end, {desc = "open configs"})
-vim.keymap.set('n', "<leader>fd", function() vim.schedule(function() require("telescope.builtin").man_pages({ sections = { "2", "3" } }) end) end, {desc = "open configs"})
+vim.keymap.set('n', "<leader>fd",
+	function()
+		 builtin.man_pages({
+			 sections = { "2", "3" },
+			 attach_mappings = function (bufnr, _)
+				 actions.select_default:replace(function ()
+					 local e = require("telescope.actions.state").get_selected_entry()
+					actions.close(bufnr)
+					vim.cmd("hide Man" .. e.section .. " " .. e.value)
+				 end)
+				return true
+			 end
+		 })
+	end,
+{desc = "open man page telescope search"})

@@ -36,3 +36,12 @@ vim.api.nvim_create_autocmd('VimEnter', {
 	end, 20)
 	end
 })
+
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	pattern = "*",
+	callback = function (args)
+		if vim.bo[args.buf].buftype == "help" then
+			vim.cmd("wincmd T")
+		end
+	end
+})

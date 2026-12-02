@@ -93,3 +93,5 @@ require("themery").setup({
 	themes = my_themes,
 	livePreview = true,
 })
+
+vim.keymap.set("n", "<leader>tc", function () vim.cmd("Themery") end , { desc = "change color scheme" })
