@@ -5,4 +5,9 @@ vim.pack.add({
 require('mini.pairs').setup()
 require('mini.surround').setup()
 require('mini.jump').setup( )
-require("mini.jump2d").setup()
+require('mini.icons').setup()
+require("mini.jump2d").setup({
+	mappings = {
+		start_jumping = "<CR>"
+	}
+})

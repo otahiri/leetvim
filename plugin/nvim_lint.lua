@@ -7,44 +7,17 @@ if not status then
   return
 end
 
-lint.linters.norminette = {
-  name = 'norminette',
-  cmd = 'norminette',
-  stdin = false,
-  append_fname = true,
-  args = {},
-  stream = 'stdout',
-  ignore_exitcode = true,
-  parser = function(output, bufnr)
-    local diagnostics = {}
-    
-    for line in string.gmatch(output, "[^\r\n]+") do
-      local severity_str, code, line_num, col_num, message = string.match(line, "^(%a+):%s*([%w_]+)%s*%(line:%s*(%d+),%s*col:%s*(%d+)%):%s*(.*)")
-      
-      if line_num and col_num and message then
-        local severity = vim.diagnostic.severity.ERROR
-        if severity_str == "Notice" or severity_str == "Warning" then
-          severity = vim.diagnostic.severity.WARN
-        end
-        
-        table.insert(diagnostics, {
-          lnum = tonumber(line_num) - 1,
-          col = tonumber(col_num) - 1,
-          severity = severity,
-          source = "norminette",
-          message = message .. " (" .. code .. ")",
-        })
-      end
-    end
-    return diagnostics
-  end
+lint.linters.clangtidy.args = {
+	"--quiet",
+	"--checks=bugprone-*,clang-analyzer-*,performance-*,readability-*,-readability-magic-numbers",
+	"-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
 }
-
 
 
 require("lint").linters_by_ft = {
 	python = {"flake8", "mypy"},
-	c = { "norminette",},
+	c = { "clangtidy",},
+	cpp = { "clangtidy",},
 }
 
 
@@ -61,7 +34,8 @@ vim.lsp.config.rust_analyzer = {
     root_markers = { "Cargo.toml", "rust-project.json" },
     settings = {
         ["rust-analyzer"] = {
-            	checkOnSave = {
+            	checkOnSave = true,
+		check = {
                 	command = "check",
             	},
         },

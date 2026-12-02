@@ -9,7 +9,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "qf",
 	callback = function ()
-		vim.keymap.set("n", "<CR>","<CR><cmd>cclose<CR>", {buffer = true, silent = true})
+		vim.keymap.set("n", "<leader>","<CR><cmd>cclose<CR>", {buffer = true, silent = true})
 	end
 })
 

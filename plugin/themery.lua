@@ -1,4 +1,3 @@
-
 vim.pack.add({
 	{src = "https://github.com/zaldih/themery.nvim.git"},
 	{src = "https://github.com/marko-cerovac/material.nvim"},
@@ -33,15 +32,23 @@ vim.pack.add({
 	{src = "https://github.com/bluz71/vim-nightfly-colors"},
 	{src = "https://github.com/bluz71/vim-moonfly-colors"},
 	{src = "https://github.com/ellisonleao/gruvbox.nvim.git", name = "gruvbox"},
+	{src = "https://github.com/sainnhe/gruvbox-material.git"},
+	{src = "https://github.com/Mofiqul/adwaita.nvim.git"},
+	{src = "https://github.com/ficd0/ashen.nvim.git"},
+	{src = "https://github.com/NLKNguyen/papercolor-theme.git"},
 })
  local my_themes = {
-			"catppuccin",
+
+	 		"adwaita",
+	 		"ashen",
+			"catppuccin-macchiato",
 			"cyberdream",
 			"deep-space",
 			"dracula",
 			"edge",
 			"gruber-darker",
 			"gruvbox",
+			"gruvbox-material",
 			"kanagawa",
 			"kanagawa-wave",
 			"lucario",
@@ -65,6 +72,7 @@ vim.pack.add({
 			"onedark_dark",
 			"onedark_vivid",
 			"oxocarbon",
+			"PaperColor",
 			"rose-pine-moon",
 			"sonokai",
 			"spaceduck",

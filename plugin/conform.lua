@@ -3,22 +3,18 @@ vim.pack.add({
 })
 require("conform").setup({
     formatters_by_ft = {
-        c = { "c_formatter_42" },
-        h = { "c_formatter_42" },
-        cpp = { "c_formatter_42" },
-        hpp = { "c_formatter_42" },
+        c = { "clang-format" },
+        cpp = { "clang-format" },
         lua = { "stylua" },
         python = { "uv", "run", "black", "isort" },
         rust = { "rustfmt", lsp_format = "fallback" },
 	htmldjango = {"djlint"},
 	html = {"prettier"},
+	bash = {"shfmt"},
     },
     formatters = {
 	    black = {
 	    prepend_args = { "--line-length", "79", "--target-version", "py310" },
-	},
-	c_formatter_42 = {
-		command = "c_formatter_42",
 	},
     }
 })

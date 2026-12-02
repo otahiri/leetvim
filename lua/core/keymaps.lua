@@ -32,14 +32,6 @@ end, {desc = "new empty file"})
 
 vim.keymap.set({"n", "v", "i"}, "<F1>", "")
 
-vim.keymap.set("n", "<F1>", function ()
-	local prefix = vim.fn.expand("%:e")
-	if prefix == "c" or prefix == "h" then
-		vim.cmd("Stdheader")
-	else
-		vim.cmd("help")
-	end
-end, {desc = "add the stdheader if in a c or h file else trigger the nvim help"})
 
 vim.keymap.set("n", "<leader>bd", function () vim.cmd("bd") end, {desc = "delete current buffer"})
 vim.keymap.set("n", "<leader>fe", function()

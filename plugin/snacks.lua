@@ -2,8 +2,6 @@ vim.pack.add({
 	{src = "https://github.com/folke/snacks.nvim.git"},
 })
 
-require('mini.icons').setup()
-
 require("snacks").setup({
 
 	dashboard = {

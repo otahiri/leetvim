@@ -13,9 +13,21 @@
       "rev": "fd25d3be7558b9f9533837f25d7b31d31438287b",
       "src": "https://github.com/chriskempson/tomorrow-theme"
     },
+    "adwaita.nvim": {
+      "rev": "c607954f7b2cf56b24e921db0dab4749f3430a22",
+      "src": "https://github.com/Mofiqul/adwaita.nvim.git"
+    },
     "alpha-nvim": {
       "rev": "6c6a89d5b068b5251c8bdf0dd57bb921bcfeeb09",
       "src": "https://github.com/goolord/alpha-nvim"
+    },
+    "ashen.nvim": {
+      "rev": "bfb04bd50b69d863469b2deb9fb361cf0d945ba7",
+      "src": "https://github.com/ficd0/ashen.nvim.git"
+    },
+    "bg.nvim": {
+      "rev": "85da2c68409820466753b50c2e6f699517778a17",
+      "src": "https://github.com/typicode/bg.nvim.git"
     },
     "blink-cmp-spell": {
       "rev": "2bd0e0d5e7735c047e72b6918a0458f3e8fadaba",
@@ -89,6 +101,10 @@
       "rev": "5d15b2765f59754d7ac263c88a0f6e3e58124951",
       "src": "https://github.com/morhetz/gruvbox"
     },
+    "gruvbox-material": {
+      "rev": "11d779b26a9ab2b3db8c22c6ac9fb6e8ed4fea79",
+      "src": "https://github.com/sainnhe/gruvbox-material.git"
+    },
     "gruvbox.nvim": {
       "rev": "97f3529df609ddb824bc472f2b5a470ce7e9780a",
       "src": "https://github.com/datsfilipe/gruvbox.nvim"
@@ -97,10 +113,6 @@
       "rev": "87b1a3506211538f460786c23f98ec63ad9af4e5",
       "src": "https://github.com/ThePrimeagen/harpoon",
       "version": "'harpoon2'"
-    },
-    "hexed.nvim": {
-      "rev": "3ddd8f0ce9a0daa3e3586c0c3be2412b25e46fe3",
-      "src": "https://github.com/johk06/hexed.nvim"
     },
     "iceberg.nvim": {
       "rev": "15070f77066fce582f5fae09ce4faa080c33aefd",
@@ -239,6 +251,10 @@
       "rev": "488dca6e3ff01acd88a648b83244073037261e64",
       "src": "https://github.com/nyoom-engineering/oxocarbon.nvim"
     },
+    "papercolor-theme": {
+      "rev": "0cfe64ffb24c21a6101b5f994ca342a74c977aef",
+      "src": "https://github.com/NLKNguyen/papercolor-theme.git"
+    },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
@@ -287,10 +303,6 @@
     "themery.nvim": {
       "rev": "bfa58f4b279d21cb515b28023e1b68ec908584b2",
       "src": "https://github.com/zaldih/themery.nvim.git"
-    },
-    "todo-comments.nvim": {
-      "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
-      "src": "https://github.com/folke/todo-comments.nvim"
     },
     "tokyodark.nvim": {
       "rev": "659aff3c73dc2e0159314050a81671f0b2eaad01",

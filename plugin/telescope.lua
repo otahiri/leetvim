@@ -9,6 +9,4 @@ vim.keymap.set('n', "<leader>fh", function () vim.schedule(function() vim.cmd("T
 vim.keymap.set('n', "<leader>ff", function () vim.schedule(function() vim.cmd("Telescope buffers") end) end, {desc = "open current buffers"})
 vim.keymap.set('n', "<leader>fg", function () vim.schedule(function() vim.cmd("Telescope live_grep") end) end, {desc = "search for word"})
 vim.keymap.set('n', "<leader>fc", function() vim.schedule(function() vim.cmd("Telescope find_files cwd=" .. vim.fn.stdpath("config")) end) end, {desc = "open configs"})
-
-
-
+vim.keymap.set('n', "<leader>fd", function() vim.schedule(function() require("telescope.builtin").man_pages({ sections = { "2", "3" } }) end) end, {desc = "open configs"})
